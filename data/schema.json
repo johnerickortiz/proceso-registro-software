@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umariana.edu.co/registro/schema.json",
+  "title": "Procedure",
+  "description": "Esquema de un trámite de registro de producto de investigación.",
+  "type": "object",
+  "required": ["id", "titulo", "descripcion", "meta", "envio", "pasos"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador único en kebab-case. Clave de localStorage."
+    },
+    "titulo": { "type": "string", "minLength": 1 },
+    "descripcion": { "type": "string", "minLength": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["programa", "responsables", "version", "fecha"],
+      "additionalProperties": false,
+      "properties": {
+        "programa": { "type": "string", "minLength": 1 },
+        "responsables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["rol", "nombre"],
+            "additionalProperties": false,
+            "properties": {
+              "rol": { "type": "string", "minLength": 1 },
+              "nombre": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "version": { "type": "string", "minLength": 1 },
+        "fecha": { "type": "string", "format": "date" }
+      }
+    },
+    "envio": {
+      "type": "object",
+      "required": ["email", "asunto", "instruccion"],
+      "additionalProperties": false,
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "asunto": { "type": "string", "minLength": 1 },
+        "instruccion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "pasos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["n", "titulo", "descripcion", "genera_documento"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "titulo": { "type": "string", "minLength": 1 },
+          "descripcion": { "type": "string", "minLength": 1 },
+          "genera_documento": { "type": "boolean" },
+          "archivo": {
+            "type": "string",
+            "description": "Nombre del archivo generado, según convención N_NombrePascalCase.ext"
+          },
+          "prerrequisito": {
+            "type": "object",
+            "required": ["texto"],
+            "additionalProperties": false,
+            "properties": {
+              "texto": { "type": "string", "minLength": 1 },
+              "enlace": { "type": "string", "format": "uri" },
+              "enlace_texto": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Texto del enlace externo. Si se omite, el renderizador usa un texto genérico."
+              }
+            }
+          },
+          "contenido_requerido": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "recursos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["tipo", "etiqueta", "ruta"],
+              "additionalProperties": false,
+              "properties": {
+                "tipo": { "type": "string", "enum": ["plantilla", "ejemplo"] },
+                "etiqueta": { "type": "string", "minLength": 1 },
+                "ruta": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "aclaraciones_pendientes": {
+            "type": "string",
+            "description": "Nota interna, pendiente de revisión con GISMAR. No es texto de cara al usuario."
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "genera_documento": { "const": true } } },
+            "then": { "required": ["archivo"] }
+          }
+        ]
+      }
+    }
+  }
+}

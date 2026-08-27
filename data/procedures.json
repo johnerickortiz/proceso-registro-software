@@ -1,0 +1,9 @@
+{
+  "procedures": [
+    {
+      "id": "registro-software",
+      "titulo": "Registro de software ante la DNDA",
+      "archivo": "data/registro-software.json"
+    }
+  ]
+}

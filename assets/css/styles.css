@@ -1,0 +1,443 @@
+/* Custom properties are the single point of adjustment for theming (see CLAUDE.md §9). */
+:root {
+  /* Institutional palette (Universidad Mariana) */
+  --um-blue: #1572AC;
+  --um-blue-bright: #108ECE;
+  --um-blue-dark: #136791;
+  --um-blue-bg: #E7F1F8;
+  --um-teal: #00B4AA;
+  --um-orange: #FC9000;
+
+  /* Structural neutrals (light mode only — see CLAUDE.md §9) */
+  --surface-1: #FFFFFF;
+  --surface-2: #F7F9FB;
+  --text-primary: #16202A;
+  --text-secondary: #4B5A66;
+  --text-on-blue: #FFFFFF;
+  --border-color: rgba(22, 32, 42, 0.12);
+  /* Darkens the blue gradient just enough that white text keeps >=4.5:1 contrast
+     at the bright end (--um-blue-bright measured ~3.6:1 without it). */
+  --gradient-scrim: rgba(0, 0, 0, 0.18);
+
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --content-width: 52rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+/* Header + envío block share the institutional gradient treatment (CLAUDE.md §9) */
+.app-header,
+.envio-block {
+  background-image:
+    linear-gradient(var(--gradient-scrim), var(--gradient-scrim)),
+    linear-gradient(105deg, var(--um-blue-bright), var(--um-blue));
+  border-bottom: 4px solid var(--um-teal);
+  color: var(--text-on-blue);
+}
+
+.app-header__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.app-header__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.app-header__icon .icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.app-header__meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-on-blue);
+}
+
+/* Main layout */
+.app-main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.app-error {
+  background: #FDECEC;
+  border: 1px solid #E57373;
+  color: #7A1F1F;
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+/* Progress bar */
+.progress-section {
+  margin-bottom: var(--space-lg);
+}
+
+.progress-bar__label {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.progress-bar__track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border-color);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--um-teal);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Step card */
+.step-card {
+  display: flex;
+  gap: var(--space-md);
+  background: var(--surface-2);
+  border: 0.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.step-card__control {
+  flex-shrink: 0;
+  padding-top: 0.2rem;
+}
+
+.step-card__checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--um-teal);
+  cursor: pointer;
+}
+
+.step-card__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.step-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.step-card__number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--um-blue-dark);
+}
+
+.step-card__badge {
+  display: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--um-teal);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.step-card--done .step-card__badge {
+  display: inline-flex;
+}
+
+.step-card__title {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.step-card--done .step-card__title {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.step-card__description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Prerrequisito notice */
+.step-card__prerequisito {
+  margin-top: var(--space-md);
+  background: var(--um-blue-bg);
+  border-left: 3px solid var(--um-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+.step-card__prerequisito p {
+  margin: 0;
+  color: var(--um-blue-dark);
+}
+
+.step-card__prerequisito-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  color: var(--um-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.step-card__prerequisito-link:hover,
+.step-card__prerequisito-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Contenido requerido */
+.step-card__contenido {
+  margin-top: var(--space-md);
+}
+
+.step-card__subheading {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.step-card__contenido-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.step-card__contenido-list li + li {
+  margin-top: 0.25rem;
+}
+
+/* Recursos: plantilla (fill) vs ejemplo (outline) */
+.step-card__recursos {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.resource-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--um-blue);
+}
+
+.resource-btn--fill {
+  background: var(--um-blue);
+  color: #FFFFFF;
+}
+
+.resource-btn--fill:hover,
+.resource-btn--fill:focus-visible {
+  background: var(--um-blue-dark);
+  border-color: var(--um-blue-dark);
+}
+
+.resource-btn--outline {
+  background: transparent;
+  color: var(--um-blue);
+}
+
+.resource-btn--outline:hover,
+.resource-btn--outline:focus-visible {
+  background: var(--um-blue-bg);
+}
+
+.resource__filename {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Envío block */
+.envio-block {
+  margin-top: var(--space-lg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.envio-block__inner {
+  padding: var(--space-lg);
+}
+
+.envio-block__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.envio-block__text {
+  margin: 0 0 var(--space-md);
+  color: var(--text-on-blue);
+}
+
+.envio-block__attachments {
+  margin: 0 0 var(--space-md);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+.envio-block__subheading {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.envio-block__attachments ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.envio-block__attachments li + li {
+  margin-top: 0.2rem;
+}
+
+.envio-block__note {
+  margin: 0 0 var(--space-md);
+  font-size: 0.9rem;
+}
+
+.envio-block__recipient {
+  margin: 0 0 var(--space-md);
+}
+
+.envio-block__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.envio-block__action {
+  max-width: 20rem;
+}
+
+.envio-block__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid transparent;
+}
+
+/* Primary: the one orange action on the whole page (CLAUDE.md §9). */
+.envio-block__cta--primary {
+  background: var(--um-orange);
+  color: var(--text-primary);
+}
+
+.envio-block__cta--primary:hover,
+.envio-block__cta--primary:focus-visible {
+  background: #E38200;
+}
+
+/* Secondary: outline on the blue background, so it never competes with orange. */
+.envio-block__cta--secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--text-on-blue);
+}
+
+.envio-block__cta--secondary:hover,
+.envio-block__cta--secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.envio-block__cta-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-on-blue);
+}
+
+:focus-visible {
+  outline: 2px solid var(--um-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
