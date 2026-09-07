@@ -376,10 +376,6 @@ body {
   font-size: 0.9rem;
 }
 
-.envio-block__recipient {
-  margin: 0 0 var(--space-md);
-}
-
 .envio-block__actions {
   display: flex;
   flex-wrap: wrap;

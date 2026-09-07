@@ -241,15 +241,23 @@ export function renderEnvio(envio, pasos) {
   title.className = 'envio-block__title';
   title.textContent = 'Enviar el registro';
 
+  // Composed here (not stored in data) so envio.email/envio.asunto stay defined
+  // once, feeding both this sentence and the Gmail/mailto buttons below.
   const text = document.createElement('p');
   text.className = 'envio-block__text';
-  text.textContent = envio.instruccion;
+  text.append(`${envio.instruccion} `);
+  const instruccionEmail = document.createElement('strong');
+  instruccionEmail.textContent = envio.email;
+  text.append(instruccionEmail, ' con el asunto ');
+  const instruccionAsunto = document.createElement('strong');
+  instruccionAsunto.textContent = envio.asunto;
+  text.append(instruccionAsunto, '.');
 
   const attachments = document.createElement('div');
   attachments.className = 'envio-block__attachments';
   const attachmentsHeading = document.createElement('h3');
   attachmentsHeading.className = 'envio-block__subheading';
-  attachmentsHeading.textContent = 'Documentos a adjuntar';
+  attachmentsHeading.textContent = 'Documentos a adjuntar en el correo';
   const attachmentsList = document.createElement('ul');
   const archivos = [...pasos]
     .filter((paso) => paso.genera_documento)
@@ -264,17 +272,6 @@ export function renderEnvio(envio, pasos) {
   const note = document.createElement('p');
   note.className = 'envio-block__note';
   note.textContent = 'El correo no adjunta los archivos automáticamente: agrégalos manualmente antes de enviarlo.';
-
-  const recipient = document.createElement('p');
-  recipient.className = 'envio-block__recipient';
-  recipient.append('Destinatario: ');
-  const recipientEmail = document.createElement('strong');
-  recipientEmail.textContent = envio.email;
-  recipient.appendChild(recipientEmail);
-  recipient.append(' · Asunto: ');
-  const recipientSubject = document.createElement('strong');
-  recipientSubject.textContent = envio.asunto;
-  recipient.appendChild(recipientSubject);
 
   const actions = document.createElement('div');
   actions.className = 'envio-block__actions';
@@ -308,6 +305,6 @@ export function renderEnvio(envio, pasos) {
 
   actions.append(gmailAction, mailtoAction);
 
-  section.append(title, text, attachments, note, recipient, actions);
+  section.append(title, text, attachments, note, actions);
   return section;
 }
