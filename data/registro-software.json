@@ -8,8 +8,9 @@
       { "rol": "Líder de investigación del programa", "nombre": "John Erick Ortiz Guzmán" },
       { "rol": "Líder del grupo GISMAR", "nombre": "Giovanni Hernández" }
     ],
-    "version": "1.0",
-    "fecha": "2026-08-26"
+    "version": "1.1",
+    "fecha": "2026-08-26",
+    "actualizacion": "2026-12-07"
   },
   "envio": {
     "email": "propiedadintelectual@umariana.edu.co",
@@ -107,6 +108,16 @@
       "archivo": "8_DeclaracionTitularidad.pdf",
       "recursos": [
         { "tipo": "plantilla", "etiqueta": "Descargar formato", "ruta": "templates/8_DeclaracionTitularidad.docx" }
+      ]
+    },
+    {
+      "n": 9,
+      "titulo": "Declaración de contribución de autoría (CRediT)",
+      "descripcion": "Diligenciar el formato II-FR-070 de declaración de contribución de autoría (CRediT), indicando la participación en el producto. Se diligencia uno por cada autor. El formato contempla asesor y estudiante, pero puede ajustarse a otro tipo de autor. Descárgalo en Word para llenarlo con facilidad y, al terminar, fírmalo y guárdalo o expórtalo como PDF para el envío.",
+      "genera_documento": true,
+      "archivo": "9_DeclaracionContribucionCrediT.pdf",
+      "recursos": [
+        { "tipo": "plantilla", "etiqueta": "Descargar formato", "ruta": "templates/9_DeclaracionContribucionCrediT.docx" }
       ]
     }
   ]

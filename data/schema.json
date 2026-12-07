@@ -34,7 +34,12 @@
           }
         },
         "version": { "type": "string", "minLength": 1 },
-        "fecha": { "type": "string", "format": "date" }
+        "fecha": { "type": "string", "format": "date" },
+        "actualizacion": {
+          "type": "string",
+          "format": "date",
+          "description": "Fecha de la última actualización del trámite. Opcional; si existe, el encabezado la muestra."
+        }
       }
     },
     "envio": {

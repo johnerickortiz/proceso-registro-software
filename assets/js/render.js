@@ -29,7 +29,10 @@ export function renderHeader(procedure) {
 
   const meta = document.createElement('p');
   meta.className = 'app-header__meta';
-  meta.textContent = `${procedure.meta.programa} · v${procedure.meta.version} · ${procedure.meta.fecha}`;
+  // The update date supersedes the creation date when present: readers care about freshness.
+  const { programa, version, fecha, actualizacion } = procedure.meta;
+  const dateLabel = actualizacion ? `actualizado ${actualizacion}` : fecha;
+  meta.textContent = `${programa} · v${version} · ${dateLabel}`;
 
   text.append(title, meta);
   el.append(iconWrap, text);
